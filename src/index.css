@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    font-size: 15px;
+    scroll-behavior: smooth;
+    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background: #07101F;
+    color: #EDF4FF;
+    font-family: inherit;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, textarea, select {
+    font-family: inherit;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #07101F; }
+  ::-webkit-scrollbar-thumb { background: #1E3050; border-radius: 99px; }
+
+  a { color: inherit; text-decoration: none; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .card {
+    @apply bg-card border border-border rounded-2xl p-5;
+  }
+  .card-elevated {
+    @apply bg-elevated border border-border rounded-2xl p-5 shadow-[0_8px_32px_rgba(0,0,0,.35)];
+  }
+  .card-accent-cyan  { @apply border-l-[3px] border-l-cyan; }
+  .card-accent-amber { @apply border-l-[3px] border-l-amber; }
+  .card-accent-green { @apply border-l-[3px] border-l-green; }
+  .card-accent-red   { @apply border-l-[3px] border-l-red; }
+
+  .btn-cyan {
+    @apply bg-cyan text-bg font-bold rounded-full px-5 py-2 text-sm
+           transition-opacity hover:opacity-80 disabled:opacity-40;
+  }
+  .btn-outline {
+    @apply bg-card border border-border text-t2 font-semibold rounded-full px-4 py-1.5 text-xs
+           transition-all hover:border-border2 hover:text-t1;
+  }
+  .btn-outline.active {
+    @apply bg-cyan border-cyan text-bg;
+  }
+
+  .pill {
+    @apply px-3.5 py-1.5 rounded-full text-xs font-semibold bg-card border border-border text-t2
+           transition-all hover:text-t1 hover:border-border2;
+  }
+  .pill.active {
+    @apply bg-[rgba(0,212,255,.1)] border-cyan text-cyan;
+  }
+
+  .input-base {
+    @apply bg-hi border border-border rounded-xl px-3.5 py-2.5 text-t1 text-sm outline-none
+           transition-colors focus:border-cyan caret-cyan placeholder:text-t3;
+  }
+
+  .eyebrow {
+    @apply text-cyan text-[.65rem] font-semibold tracking-[.18em] uppercase mb-1.5;
+  }
+  .page-title {
+    @apply font-display text-[2rem] font-extrabold tracking-[-0.04em] text-t1 leading-none;
+  }
+  .page-sub {
+    @apply text-t3 text-xs mt-1.5;
+  }
+
+  .rank-bar-track {
+    @apply h-[3px] bg-hi rounded-sm overflow-hidden;
+  }
+  .mini-bar {
+    @apply h-[3px] bg-hi rounded-sm overflow-hidden mt-1;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Roboto', sans-serif; }
+  .font-mono    { font-family: 'DM Mono', monospace; }
+}
